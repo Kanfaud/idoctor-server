@@ -1,0 +1,21 @@
+# iDoctor Git Ignore
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+venv/
+ENV/
+
+# Distribution / Build
+dist/
+build/
+*.spec
+
+# iDoctor Specific
+idoctor.log
+received_logs/
+generated_reports/
+*.txt
+!requirements.txt
+!README.md

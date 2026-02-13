@@ -1,0 +1,445 @@
+{
+  "patterns": [
+    {
+      "id": 1,
+      "name": "Camera Sensor Not Detected",
+      "regex": "(CameraService|camera).*ENODEV",
+      "diagnosis": "Camera sensor is not being detected by the camera driver",
+      "solution": "1. Check camera flex cable connection\n2. Verify camera module is seated properly\n3. Test with known-good camera module",
+      "severity": "HIGH",
+      "component": "Camera"
+    },
+    {
+      "id": 2,
+      "name": "Display Panel Init Failure",
+      "regex": "(SurfaceFlinger|DisplayHAL|MIPI).*failed.*(display|panel)",
+      "diagnosis": "Display panel failed to initialize during boot",
+      "solution": "1. Check MIPI DSI connection\n2. Verify panel power from PMIC\n3. Test display connector",
+      "severity": "CRITICAL",
+      "component": "Display"
+    },
+    {
+      "id": 3,
+      "name": "Touchscreen Not Responding",
+      "regex": "(touch|TouchScreen|input).*(not responding|timeout)",
+      "diagnosis": "Touchscreen controller is not responding to I2C/SPI commands",
+      "solution": "1. Check touchscreen flex cable\n2. Verify touch controller power\n3. Test with known-good digitizer",
+      "severity": "HIGH",
+      "component": "Touch"
+    },
+    {
+      "id": 4,
+      "name": "Battery Not Charging",
+      "regex": "(battery|charger|PMIC).*(not charging|charge.*fail)",
+      "diagnosis": "Battery is not accepting charge from charger",
+      "solution": "1. Test with different charger\n2. Check charging port/cable\n3. Verify PMIC charging circuit\n4. Replace battery if swollen",
+      "severity": "MEDIUM",
+      "component": "Battery"
+    },
+    {
+      "id": 5,
+      "name": "PMIC Overcurrent Protection",
+      "regex": "PMIC.*(overcurrent|OCP|overvoltage)",
+      "diagnosis": "Power Management IC detected overcurrent condition",
+      "solution": "1. Check for shorted components\n2. Inspect for liquid damage\n3. Verify PMIC rail voltages\n4. Replace faulty component drawing excess current",
+      "severity": "CRITICAL",
+      "component": "Power"
+    },
+    {
+      "id": 6,
+      "name": "eMMC/UFS Flash Failure",
+      "regex": "(emmc|ufs|storage).*(fail|error|timeout)",
+      "diagnosis": "Internal flash storage is not responding or has errors",
+      "solution": "1. Attempt data recovery if possible\n2. Check storage controller connections\n3. Flash storage may need replacement",
+      "severity": "CRITICAL",
+      "component": "Storage"
+    },
+    {
+      "id": 7,
+      "name": "WiFi Firmware Load Failed",
+      "regex": "(wifi|wlan).*firmware.*fail",
+      "diagnosis": "WiFi chip failed to load firmware during initialization",
+      "solution": "1. Reflash WiFi firmware\n2. Check WiFi module connections\n3. Replace WiFi module if damaged",
+      "severity": "MEDIUM",
+      "component": "WiFi"
+    },
+    {
+      "id": 8,
+      "name": "Bluetooth Initialization Failure",
+      "regex": "(bluetooth|bt).*init.*fail|unable to.*bluetooth",
+      "diagnosis": "Bluetooth subsystem failed to initialize",
+      "solution": "1. Reset Bluetooth firmware\n2. Check BT antenna connection\n3. Verify BT chip power supply",
+      "severity": "MEDIUM",
+      "component": "Bluetooth"
+    },
+    {
+      "id": 9,
+      "name": "Cellular Modem Not Registered",
+      "regex": "(modem|baseband|RIL).*(not registered|no.*service)",
+      "diagnosis": "Cellular modem cannot register with network",
+      "solution": "1. Check SIM card seating\n2. Verify cellular antenna connections\n3. Test with different carrier SIM\n4. Check IMEI not blacklisted",
+      "severity": "HIGH",
+      "component": "Cellular"
+    },
+    {
+      "id": 10,
+      "name": "GPS Fix Timeout",
+      "regex": "(gps|location|gnss).*(timeout|unable.*fix)",
+      "diagnosis": "GPS unable to acquire satellite fix within timeout period",
+      "solution": "1. Test GPS outdoors with clear sky view\n2. Check GPS antenna connection\n3. Verify GPS chip power",
+      "severity": "LOW",
+      "component": "GPS"
+    },
+    {
+      "id": 11,
+      "name": "Audio Codec Failure",
+      "regex": "(audio|codec|sound).*(fail|error)",
+      "diagnosis": "Audio codec initialization or operation failed",
+      "solution": "1. Test speakers and headphone jack\n2. Check audio codec I2C connection\n3. Verify codec power supply",
+      "severity": "MEDIUM",
+      "component": "Audio"
+    },
+    {
+      "id": 12,
+      "name": "Accelerometer/Gyro Not Found",
+      "regex": "(accelerometer|gyro|imu|sensor).*(not found|fail)",
+      "diagnosis": "Motion sensors not detected on I2C bus",
+      "solution": "1. Check sensor flex cable if removable\n2. Verify sensor power supply\n3. Test I2C bus communication",
+      "severity": "LOW",
+      "component": "Sensors"
+    },
+    {
+      "id": 13,
+      "name": "Fingerprint Sensor Error",
+      "regex": "(fingerprint|fpc|goodix).*(fail|error|timeout)",
+      "diagnosis": "Fingerprint sensor communication or operation failed",
+      "solution": "1. Clean fingerprint sensor\n2. Check sensor flex connection\n3. Recalibrate fingerprint sensor\n4. Replace sensor if damaged",
+      "severity": "MEDIUM",
+      "component": "Biometric"
+    },
+    {
+      "id": 14,
+      "name": "Face Recognition Camera Fail",
+      "regex": "(face.*camera|ir.*camera).*(fail|error)",
+      "diagnosis": "Face recognition/IR camera not functioning",
+      "solution": "1. Check IR camera flex cable\n2. Verify IR illuminator power\n3. Test with known-good camera module",
+      "severity": "LOW",
+      "component": "Biometric"
+    },
+    {
+      "id": 15,
+      "name": "NFC Controller Error",
+      "regex": "(nfc|pn5|nxp).*(fail|error|timeout)",
+      "diagnosis": "NFC controller failed to initialize or communicate",
+      "solution": "1. Check NFC antenna connection\n2. Verify NFC chip power\n3. Test NFC with known working tag",
+      "severity": "LOW",
+      "component": "NFC"
+    },
+    {
+      "id": 16,
+      "name": "Kernel Panic/Oops",
+      "regex": "(kernel panic|oops|segfault|null pointer)",
+      "diagnosis": "Kernel encountered critical error and crashed",
+      "solution": "1. Analyze crash log for faulting driver\n2. Update/rollback problematic driver\n3. Check for hardware issues causing crash",
+      "severity": "CRITICAL",
+      "component": "Kernel"
+    },
+    {
+      "id": 17,
+      "name": "Bootloader Verification Failed",
+      "regex": "(bootloader|lk|uboot).*(verify fail|invalid signature|signature.*fail)",
+      "diagnosis": "Bootloader failed to verify system image signature",
+      "solution": "1. Flash official firmware\n2. Check if device is locked/unlocked properly\n3. Verify image integrity",
+      "severity": "CRITICAL",
+      "component": "Bootloader"
+    },
+    {
+      "id": 18,
+      "name": "SELinux Policy Violation",
+      "regex": "selinux.*denied|avc.*denied",
+      "diagnosis": "SELinux blocked an operation due to policy violation",
+      "solution": "1. Check SELinux context of files\n2. Update SELinux policy if custom ROM\n3. Generally informational, not hardware issue",
+      "severity": "LOW",
+      "component": "Security"
+    },
+    {
+      "id": 19,
+      "name": "Thermal Throttling Active",
+      "regex": "(thermal|temperature).*(throttl|too hot)",
+      "diagnosis": "Device temperature exceeded threshold, performance reduced",
+      "solution": "1. Check for cooling issues\n2. Verify thermal paste on SoC\n3. Clean dust from device vents if applicable\n4. Check for stuck CPU governor",
+      "severity": "MEDIUM",
+      "component": "Thermal"
+    },
+    {
+      "id": 20,
+      "name": "USB Port Detection Failure",
+      "regex": "(usb|otg).*(fail|error|not.*detect)",
+      "diagnosis": "USB port not detecting connected devices",
+      "solution": "1. Test with different USB cable\n2. Clean USB port contacts\n3. Check USB controller power\n4. Verify USB flex cable connection",
+      "severity": "MEDIUM",
+      "component": "USB"
+    },
+    {
+      "id": 21,
+      "name": "PMIC Hardware Fault Detected",
+      "regex": "PM: Event.*Fault data",
+      "diagnosis": "The Power Management IC (PMIC) reported a hardware fault event",
+      "solution": "1. Check for shorted power rails\n2. Inspect PMIC for physical damage or overheating\n3. Verify battery voltage and VBUS input",
+      "severity": "CRITICAL",
+      "component": "Power"
+    },
+    {
+      "id": 22,
+      "name": "Secondary Bootloader (SBL1) Entry",
+      "regex": "SBL1, Start",
+      "diagnosis": "Device successfully reached the SBL1 stage of the boot sequence",
+      "solution": "Informational: Hardware is alive up to the secondary bootloader",
+      "severity": "INFO",
+      "component": "Bootloader"
+    },
+    {
+      "id": 23,
+      "name": "Qualcomm Chipset Serial Detection",
+      "regex": "Serial Number.*0x[0-9a-fA-F]+",
+      "diagnosis": "Successfully read the unique hardware serial number from the SoC",
+      "solution": "Informational: Processor and basic security fuses are accessible",
+      "severity": "INFO",
+      "component": "Processor"
+    },
+    {
+      "id": 24,
+      "name": "RAM (DDR) Detection & Training",
+      "regex": "LP. DDR detected|sbl1_ddr_init",
+      "diagnosis": "System has successfully detected and initialized the RAM (LPDDR)",
+      "solution": "Informational: RAM is communicating with the processor",
+      "severity": "INFO",
+      "component": "RAM"
+    },
+    {
+      "id": 25,
+      "name": "RAM Rank Health Check",
+      "regex": "Rank [0-1] size",
+      "diagnosis": "RAM memory ranks are being identified and sized",
+      "solution": "Verify that both Rank 0 and Rank 1 show the expected size (e.g., 6144 MB)",
+      "severity": "MEDIUM",
+      "component": "RAM"
+    },
+    {
+      "id": 26,
+      "name": "UFS Storage Speed Metric",
+      "regex": "UFS Speed: Gear.*Rate",
+      "diagnosis": "Flash storage (UFS) is operating at a specific speed gear",
+      "solution": "If speed is lower than expected (e.g., Gear 1), storage chip or trace may be failing",
+      "severity": "MEDIUM",
+      "component": "Storage"
+    },
+    {
+      "id": 27,
+      "name": "USB Charging Presence (VBUS)",
+      "regex": "usb: VBUS High!",
+      "diagnosis": "5V power (VBUS) from the charger is detected at the hardware level",
+      "solution": "If this line persists while charging fails, the charging IC (PMIC) is likely at fault, not the port",
+      "severity": "LOW",
+      "component": "Battery"
+    },
+    {
+      "id": 28,
+      "name": "Hardware Product Identification",
+      "regex": "Product name is ([a-zA-Z0-9]+)",
+      "diagnosis": "Detected the specific hardware board identifier (Product Name)",
+      "solution": "Informational: Useful for determining the exact device model (e.g., vayu)",
+      "severity": "INFO",
+      "component": "System"
+    },
+    {
+      "id": 29,
+      "name": "Display Panel Model Detected",
+      "regex": "DisplayDxe: MDPPLATFORM_PANEL_([a-zA-Z0-9_]+)",
+      "diagnosis": "Identified the specific LCD/OLED panel manufacturer and model",
+      "solution": "Informational: Verify if this matches the original part or a replacement",
+      "severity": "INFO",
+      "component": "Display"
+    },
+    {
+      "id": 30,
+      "name": "Battery Voltage and Current",
+      "regex": "Vbatt: ([0-9]+); Ibatt: ([0-9]+)",
+      "diagnosis": "Real-time battery voltage and current reading from the PMIC",
+      "solution": "Check if Vbatt is above 3400mV for stable boot. High Ibatt may indicate a short.",
+      "severity": "INFO",
+      "component": "Battery"
+    },
+    {
+      "id": 31,
+      "name": "UEFI Boot Reason",
+      "regex": "PON Reason is ([0-9]+) ([a-zA-Z0-9_:]+)",
+      "diagnosis": "The hardware reported the specific reason for this power-on event",
+      "solution": "Helps distinguish between manual power-on, charger-triggered boot, or watchdog resets.",
+      "severity": "INFO",
+      "component": "System"
+    },
+    {
+      "id": 32,
+      "name": "Secure Boot Status (Green)",
+      "regex": "VB2: boot state: green",
+      "diagnosis": "Verified Boot 2.0 has confirmed the system integrity is valid (Green State)",
+      "solution": "Informational: System partitions are official and untampered.",
+      "severity": "INFO",
+      "component": "Security"
+    },
+    {
+      "id": 33,
+      "name": "Display Driver Initialization Failure",
+      "regex": "DisplayDxe: Display [0-9]+ not supported!",
+      "diagnosis": "The display driver failed to initialize one or more display interfaces",
+      "solution": "1. Check display flex connection\n2. Verify the correct panel is installed\n3. Check for MIPI bridge errors",
+      "severity": "MEDIUM",
+      "component": "Display"
+    },
+    {
+      "id": 34,
+      "name": "Debug Policy Access Error",
+      "regex": "Error Get DebugPolicy: Device Error",
+      "diagnosis": "Failed to read hardware debug policies from the Secure Enclave",
+      "solution": "Often seen on retail devices with locked bootloaders. Can be ignored unless troubleshooting JTAG.",
+      "severity": "LOW",
+      "component": "Security"
+    },
+    {
+      "id": 35,
+      "name": "Splash Screen Region Error",
+      "regex": "ERROR: Could not get splash memory region node",
+      "diagnosis": "The bootloader could not reserve memory for the splash screen (logo)",
+      "solution": "1. Verify logo partition integrity\n2. Check device-tree for memory map errors",
+      "severity": "LOW",
+      "component": "Display"
+    },
+    {
+      "id": 36,
+      "name": "Exynos Chipset Identification (S5E9925)",
+      "regex": "s5e9925 EVT ([0-9.]+) \\(Base on ARM ([a-zA-Z0-9]+)\\)",
+      "diagnosis": "The Exynos 2200 (S5E9925) chipset has been identified.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "Processor"
+    },
+    {
+      "id": 37,
+      "name": "LPDDR5 DMC Initialization Success",
+      "regex": "\\[DMC\\] dmc initialization finished",
+      "diagnosis": "The Dynamic Memory Controller (DMC) successfully initialized the LPDDR5 RAM.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "RAM"
+    },
+    {
+      "id": 38,
+      "name": "Samsung LK Bootloader Initialized",
+      "regex": "Samsung LK Boot ([0-9.]+) for ([a-zA-Z0-9-]+)",
+      "diagnosis": "The Samsung Little Kernel (LK) bootloader has started correctly.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "Bootloader"
+    },
+    {
+      "id": 39,
+      "name": "SecureBoot: Encryption Layer Pass",
+      "regex": "NOTICE:  ([a-zA-Z0-9 ]+) Decryption success",
+      "diagnosis": "Security layers (EPBL, EL3, LDFW, SP) have successfully decrypted their payloads.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "Security"
+    },
+    {
+      "id": 40,
+      "name": "PMIC Driver Stack Init (S2MPS)",
+      "regex": "s2mps_([0-9_]+)_pmic_init",
+      "diagnosis": "The internal Samsung Power Management (S2MPS) stack has initialized.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "Power"
+    },
+    {
+      "id": 41,
+      "name": "USB RID Status Verification",
+      "regex": "max77705_read_adc: RID = ([0-9]+)\\(RID_OPEN\\)",
+      "diagnosis": "The USB port Resistance Identification (RID) is reported as OPEN (Normal).",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "USB"
+    },
+    {
+      "id": 42,
+      "name": "SecureBoot Chain Validation",
+      "regex": "NOTICE:  SecureBoot: \\[([a-zA-Z0-9]+)\\] Check digital signature.*success",
+      "diagnosis": "The digital signature for the specified boot stage has been verified successfully.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "Security"
+    },
+    {
+      "id": 43,
+      "name": "RAM Hardware Encryption Success",
+      "regex": "NOTICE:  DRAM enc h/w initializing success",
+      "diagnosis": "Memory hardware encryption has been enabled successfully.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "RAM"
+    },
+    {
+      "id": 44,
+      "name": "Exynos Bootloader (BL1) Detection",
+      "regex": "hostbl1::ver ([0-9.]+)",
+      "diagnosis": "Stage 1 Bootloader (BL1) has been detected.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "Bootloader"
+    },
+    {
+      "id": 45,
+      "name": "MUIC Chip Identification",
+      "regex": "muic_is_max([0-9]+) chip_id:0x([0-9a-fA-F]+).*-> matched",
+      "diagnosis": "The Micro USB Interface Controller (MUIC) has been correctly identified.",
+      "solution": "N/A - Information only",
+      "severity": "INFO",
+      "component": "USB"
+    },
+    {
+      "id": 46,
+      "name": "Exynos Early Boot Loop",
+      "regex": "hostbl1::ver",
+      "diagnosis": "Early boot loop detected. The system is restarting before reaching the Linux kernel.",
+      "solution": "1. Check battery connection/voltage\n2. Verify charging flex integrity\n3. Check for short on main power rails (VBATT/VSYS)",
+      "severity": "HIGH",
+      "component": "Bootloader"
+    },
+    {
+      "id": 47,
+      "name": "PMIC Power Source: ACOK",
+      "regex": "PMIC_PWRONSRC1M.*=.*0x04 ACOKB",
+      "diagnosis": "Device powered on via USB charger (AC OK).",
+      "solution": "Informational: Useful for confirming if the device can boot on charger power alone.",
+      "severity": "INFO",
+      "component": "Power"
+    },
+    {
+      "id": 48,
+      "name": "PMIC Raw XVDD Shutdown",
+      "regex": "POWER OFF by RAW_XVDD_SHD",
+      "diagnosis": "PMIC detected a fault on the main XVDD power rail and shut down to protect the hardware.",
+      "solution": "1. Check for shorts on main power rails\n2. Inspect PMIC for physical damage\n3. Verify input voltages are stable",
+      "severity": "CRITICAL",
+      "component": "Power"
+    },
+    {
+      "id": 49,
+      "name": "UEFI Data Abort",
+      "regex": "ESR 0x[0-9a-fA-F]+: ec 0x25",
+      "diagnosis": "The UEFI boot stage crashed due to a Data Abort. This often indicates memory corruption or a failed peripheral access.",
+      "solution": "1. Check RAM connection (reflow/reball may be needed)\n2. Verify system power rails for stability\n3. Check for signs of liquid damage around the SoC",
+      "severity": "CRITICAL",
+      "component": "RAM"
+    }
+  ]
+}
